@@ -150,7 +150,7 @@ export async function recordLateMpesaSuccess({ paymentId, reference, checkoutReq
     { user: order.customer, eventKey: `payment:${payment._id}:late-success:customer`, title: 'M-Pesa payment needs review', message: `A payment for expired order ${order.orderNumber} arrived after its stock reservation was released. Please contact support and do not pay again yet.` },
     ...recipients.map(user => ({ user: user._id, eventKey: `payment:${payment._id}:late-success:${user._id}`, title: 'Late M-Pesa payment needs review', message: `Order ${order.orderNumber} received a successful M-Pesa callback after its reservation expired. Check receipt ${reference} and arrange fulfillment or refund.` }))
   ];
-  await Notification.bulkWrite(notices.map(notice => ({ updateOne: { filter: { user: notice.user, eventKey: notice.eventKey }, update: { $setOnInsert: notice }, upsert: true })), { session });
+  await Notification.bulkWrite(notices.map(notice => ({ updateOne: { filter: { user: notice.user, eventKey: notice.eventKey }, update: { $setOnInsert: notice }, upsert: true } })), { session });
   return { payment, order };
 }
 
