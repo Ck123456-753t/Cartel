@@ -1,5 +1,5 @@
 const TOKEN_KEY = 'shallom_token';
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://online-shopping-v843.onrender.com/api').replace(/\/+$/, '');
 export function getToken() { return localStorage.getItem(TOKEN_KEY); }
 export function setToken(token) { token ? localStorage.setItem(TOKEN_KEY, token) : localStorage.removeItem(TOKEN_KEY); }
 export async function api(path, options = {}) {

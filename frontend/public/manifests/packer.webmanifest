@@ -1,0 +1,44 @@
+{
+  "id": "/packer/login",
+  "name": "Shallom Shops \u00b7 Packer",
+  "short_name": "Shallom Packer",
+  "description": "Secure packer portal for Shallom Shops.",
+  "start_url": "/packer/login",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "theme_color": "#9a5c52",
+  "background_color": "#fcfbf7",
+  "icons": [
+    {
+      "src": "/icons/packer-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/packer-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Packer workspace",
+      "short_name": "Workspace",
+      "url": "/worker",
+      "icons": [
+        {
+          "src": "/icons/packer-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

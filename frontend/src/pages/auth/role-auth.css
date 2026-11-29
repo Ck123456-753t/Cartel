@@ -1,0 +1,65 @@
+.auth-page.role-auth-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 12% 15%, color-mix(in srgb, var(--portal-accent) 17%, transparent), transparent 38%),
+    linear-gradient(135deg, #f5f3eb 0%, #fcfbf7 52%, color-mix(in srgb, var(--portal-accent) 10%, #fcfbf7) 100%);
+}
+
+.role-auth-page .auth-card {
+  width: min(460px, 100%);
+  border: 1px solid color-mix(in srgb, var(--portal-accent) 24%, #e7e5dc);
+  border-top: 4px solid var(--portal-accent);
+  border-radius: 12px;
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--portal-accent) 15%, transparent);
+}
+
+.role-auth-page .auth-card .eyebrow,
+.role-auth-page .auth-card .muted a {
+  color: var(--portal-accent);
+}
+
+.portal-install {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.portal-install > button {
+  width: 100%;
+  border-color: var(--portal-accent);
+  color: var(--portal-accent);
+}
+
+.portal-install > p {
+  font-size: 11px;
+}
+
+.role-portal-links {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.role-portal-links details {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+
+.role-portal-links summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.role-portal-links details > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 16px;
+  padding: 13px 0 3px;
+}
+
+.role-portal-links details a {
+  color: var(--portal-accent);
+  font-size: 11px;
+  font-weight: 600;
+}

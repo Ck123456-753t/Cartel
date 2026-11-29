@@ -6,6 +6,35 @@
     <meta name="theme-color" content="#f5f3eb" />
     <meta name="description" content="Thoughtful finds for everyday living at Shallom Shops." />
     <title>Shallom Shops</title>
+    <script>
+      (() => {
+        const portals = {
+          '/customer/login': 'customer',
+          '/support/login': 'support',
+          '/cashier/login': 'cashier',
+          '/rider/login': 'rider',
+          '/packer/login': 'packer',
+          '/inventory-manager/login': 'inventory-manager',
+          '/manager/login': 'manager',
+          '/admin/login': 'admin',
+          '/owner/login': 'owner',
+        };
+        const colors = {
+          customer: '#506454', support: '#426b83', cashier: '#80613c', rider: '#28756b',
+          packer: '#9a5c52', 'inventory-manager': '#657347', manager: '#66558b',
+          admin: '#33483a', owner: '#493c32',
+        };
+        const slug = portals[window.location.pathname.replace(/\/$/, '')];
+        const manifest = document.createElement('link');
+        manifest.rel = 'manifest';
+        manifest.href = slug ? `/manifests/${slug}.webmanifest` : '/manifest.webmanifest';
+        document.head.appendChild(manifest);
+        if (slug) {
+          document.querySelector('meta[name="theme-color"]').content = colors[slug];
+          document.title = `${slug === 'admin' ? 'Administrator' : slug.replaceAll('-', ' ')} · Shallom Shops`;
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />

@@ -1,0 +1,44 @@
+{
+  "id": "/owner/login",
+  "name": "Shallom Shops \u00b7 Owner",
+  "short_name": "Shallom Owner",
+  "description": "Secure owner portal for Shallom Shops.",
+  "start_url": "/owner/login",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "theme_color": "#493c32",
+  "background_color": "#fcfbf7",
+  "icons": [
+    {
+      "src": "/icons/owner-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/owner-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Owner workspace",
+      "short_name": "Workspace",
+      "url": "/owner",
+      "icons": [
+        {
+          "src": "/icons/owner-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

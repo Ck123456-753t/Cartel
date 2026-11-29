@@ -4,9 +4,9 @@ import { Footer } from '../components/layout/Footer.jsx';
 import { DashboardLayout } from '../components/layout/DashboardLayout.jsx';
 import { AuthGuard } from './guards/AuthGuard.jsx';
 import { RoleGuard } from './guards/RoleGuard.jsx';
-import { WORKER_ROLES, ADMIN_ROLES } from '../constants/roles.js';
+import { ROLE_PORTALS, WORKER_ROLES, ADMIN_ROLES } from '../constants/roles.js';
 import { Home, Shop, Categories, CategoryProducts, CollectionPage, ProductDetails, About, Contact } from '../pages/storefront/StorefrontPages.jsx';
-import { Login, AdminLogin, Register, ForgotPassword, ResetPassword, VerifyAccount, LegalPage } from '../pages/auth/AuthPages.jsx';
+import { RoleLogin, Register, ForgotPassword, ResetPassword, VerifyAccount, LegalPage } from '../pages/auth/AuthPages.jsx';
 import { CustomerDashboard, Orders, OrderDetails, TrackOrder, Addresses, Cart, Checkout, Payments, Wishlist, Reviews, Receipts, Support, Settings } from '../pages/customer/CustomerPages.jsx';
 import { WorkerDashboard, WorkerTasks, TaskDetails, Attendance, GPSCheckIn, Shifts, LeaveRequests, Performance } from '../pages/worker/WorkerPages.jsx';
 import { RiderDashboard, Assignments, DeliveryDetails, LiveLocation, NavigationPage, ProofOfDelivery, FailedDelivery, History, RiderProfile } from '../pages/rider/RiderPages.jsx';
@@ -28,7 +28,7 @@ function AdminLayout(){return <Workspace title="Administration" items={adminNav}
 function OwnerLayout(){return <Workspace title="Owner controls" items={ownerNav}/>}
 
 export function AppRouter(){return <Routes>
-  <Route path="admin/login" element={<AdminLogin/>}/>
+  {ROLE_PORTALS.map(portal => <Route key={portal.role} path={portal.loginPath.slice(1)} element={<RoleLogin role={portal.role}/>}/>)}
   <Route element={<StoreLayout/>}>
     <Route index element={<Home/>}/><Route path="shop" element={<Shop/>}/><Route path="categories" element={<Categories/>}/><Route path="categories/:categoryId" element={<CategoryProducts/>}/>
     <Route path="featured" element={<CollectionPage type="featured"/>}/><Route path="best-sellers" element={<CollectionPage type="best"/>}/><Route path="new-arrivals" element={<CollectionPage type="new"/>}/><Route path="offers" element={<CollectionPage type="offers"/>}/>

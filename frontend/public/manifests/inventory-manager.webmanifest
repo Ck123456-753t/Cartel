@@ -1,0 +1,44 @@
+{
+  "id": "/inventory-manager/login",
+  "name": "Shallom Shops \u00b7 Inventory",
+  "short_name": "Shallom Inventory",
+  "description": "Secure inventory manager portal for Shallom Shops.",
+  "start_url": "/inventory-manager/login",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "theme_color": "#657347",
+  "background_color": "#fcfbf7",
+  "icons": [
+    {
+      "src": "/icons/inventory-manager-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/inventory-manager-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Inventory manager workspace",
+      "short_name": "Workspace",
+      "url": "/worker",
+      "icons": [
+        {
+          "src": "/icons/inventory-manager-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
