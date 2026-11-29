@@ -1,0 +1,1 @@
+export function navigationUrl(address) { const query = [address?.line1, address?.city].filter(Boolean).join(', '); return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`; }

@@ -1,0 +1,6 @@
+import { Link } from 'react-router-dom';
+import { Loader } from './Loader.jsx';
+export function PageHeading({ eyebrow, title, description, action }) { return <div className="page-heading"><div>{eyebrow && <p className="eyebrow">{eyebrow}</p>}<h1>{title}</h1>{description && <p className="muted">{description}</p>}</div>{action}</div>; }
+export function Notice({ children, tone = 'info' }) { return <div className={`notice ${tone}`} role="status">{children}</div>; }
+export function AsyncState({ loading, error, empty, children }) { if (loading) return <Loader/>; if (error) return <Notice tone="error">{error}</Notice>; if (empty) return <div className="empty-state">{empty}</div>; return children; }
+export function ComingSoon({ title, backend = 'This workflow has no backend API configured yet.' }) { return <section className="coming-soon"><span className="eyebrow">WORK IN PROGRESS</span><h2>{title}</h2><p>{backend} This page will not display sample records or pretend to complete actions.</p><Link className="button primary" to="/">Back to shop</Link></section>; }

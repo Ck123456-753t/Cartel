@@ -1,0 +1,3 @@
+# GPS tracking
+
+Rider coordinates are only accepted for the authenticated rider's assigned active delivery after a specific consent endpoint is called. The frontend requests browser location only after the rider selects “Share current location”; it sends a single fix, not background/continuous tracking. Stop-sharing clears the last known location. Customer tracking is limited to the order owner by API policy intent; verify backend ownership checks before production. No map provider or realtime tracking is configured.

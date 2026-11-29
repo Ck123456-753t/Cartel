@@ -1,0 +1,1 @@
+export function Pagination({ page, pages, onChange }) { if (pages < 2) return null; return <div className="pagination">{Array.from({ length: pages }, (_, i) => <button key={i} aria-current={page === i + 1 ? 'page' : undefined} onClick={() => onChange(i + 1)}>{i + 1}</button>)}</div>; }

@@ -1,0 +1,2 @@
+import { api } from './api.js';
+export const deliveryService = { mine: () => api('/deliveries/mine'), tracking: id => api(`/orders/${id}/tracking`), consent: id => api(`/deliveries/${id}/location-consent`, { method: 'POST', body: '{}' }), stopSharing: id => api(`/deliveries/${id}/location-consent`, { method: 'DELETE' }), updateLocation: (id, point) => api(`/deliveries/${id}/location`, { method: 'POST', body: JSON.stringify(point) }), assign: (orderId, riderId) => api(`/deliveries/${orderId}/assign`, { method: 'POST', body: JSON.stringify({ riderId }) }) };

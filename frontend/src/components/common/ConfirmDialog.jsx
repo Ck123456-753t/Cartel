@@ -1,0 +1,2 @@
+import { Modal } from './Modal.jsx'; import { Button } from './Button.jsx';
+export function ConfirmDialog({ title = 'Are you sure?', children, onConfirm, onClose }) { return <Modal title={title} onClose={onClose}><p>{children}</p><div className="actions"><Button onClick={onClose} className="secondary">Cancel</Button><Button onClick={onConfirm}>Confirm</Button></div></Modal>; }

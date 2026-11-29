@@ -1,0 +1,4 @@
+import { NavLink } from 'react-router-dom';
+import { Activity, Boxes, ClipboardList, LayoutDashboard, MapPin, Package, Settings, ShieldCheck, ShoppingCart, Users } from 'lucide-react';
+const icons = { dashboard: LayoutDashboard, products: Package, orders: ClipboardList, customers: Users, inventory: Boxes, deliveries: MapPin, reports: Activity, settings: Settings, audit: ShieldCheck, cart: ShoppingCart };
+export function Sidebar({ items, title = 'Workspace', onNavigate }) { return <aside className="sidebar"><p className="sidebar-title">{title}</p>{items.map(item => { const Icon = icons[item.icon] || ClipboardList; return <NavLink key={item.to} to={item.to} end={item.end} onClick={onNavigate} className={({isActive}) => isActive ? 'side-link active' : 'side-link'}><Icon size={17}/>{item.label}</NavLink>; })}</aside>; }

@@ -1,0 +1,3 @@
+# Security notes
+
+Current controls include bcrypt password hashes, expiring HS256 bearer tokens, server-side RBAC, owner-only role grants, validation, Helmet, CORS allowlist, JSON body caps, rate limits, and customer order scoping. See `PRODUCTION-READINESS.md` for outstanding work. In particular: browser localStorage token storage, account recovery/MFA/session revocation gaps, no verified payment callbacks, no file upload integration, and no penetration test. Never put production secrets in frontend environment/build variables. Rotate credentials if exposed.

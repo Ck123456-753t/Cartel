@@ -1,0 +1,2 @@
+import { Search } from 'lucide-react';
+export function SearchBar({ value, onChange, placeholder = 'Search…' }) { return <label className="search-box"><Search size={17}/><input type="search" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}/></label>; }

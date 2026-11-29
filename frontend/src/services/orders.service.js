@@ -1,0 +1,2 @@
+import { api } from './api.js';
+export const ordersService = { list: () => api('/orders'), get: id => api(`/orders/${id}`), tracking: id => api(`/orders/${id}/tracking`), create: body => api('/orders', { method: 'POST', body: JSON.stringify(body) }), setStatus: (id, status) => api(`/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }) };

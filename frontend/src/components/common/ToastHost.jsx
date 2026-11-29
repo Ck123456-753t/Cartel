@@ -1,0 +1,3 @@
+import { useEffect } from 'react';
+import { useNotificationContext } from '../../app/providers/NotificationProvider.jsx';
+export function ToastHost() { const { notice, notify } = useNotificationContext(); useEffect(() => { if (!notice) return undefined; const timer = setTimeout(() => notify(''), 3200); return () => clearTimeout(timer); }, [notice, notify]); return notice ? <div className="toast" role="status">{notice}</div> : null; }
