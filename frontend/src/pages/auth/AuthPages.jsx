@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
 import { Button } from '../../components/common/Button.jsx';
 import { PageHeading, Notice, ComingSoon } from '../../components/common/PageState.jsx';
-import { ADMIN_ROLES, portalForRole, ROLE_PORTALS, WORKER_ROLES } from '../../constants/roles.js';
+import { ADMIN_ROLES, portalForRole, WORKER_ROLES } from '../../constants/roles.js';
 import './admin-auth.css';
 
 function homeForRole(role) {
@@ -120,10 +120,10 @@ function AuthForm({ mode, portal = 'standard', rolePortal }) {
       </form>
       {rolePortal && <div className="portal-install"><button type="button" className="button secondary" onClick={installPortal}>Install {rolePortal.label} app</button>{installMessage && <p className="muted" role="status">{installMessage}</p>}</div>}
       {rolePortal
-        ? <div className="role-portal-links"><Link className="muted auth-portal-link" to="/">← Return to the shop</Link><details><summary>Other sign-in portals</summary><div>{ROLE_PORTALS.filter(item => item.role !== rolePortal.role).map(item => <Link key={item.role} to={item.loginPath}>{item.label}</Link>)}</div></details></div>
+        ? <div className="role-portal-links"><Link className="muted auth-portal-link" to="/">← Return to the shop</Link></div>
         : administrator
           ? <p className="muted auth-portal-link"><Link to="/">← Return to the shop</Link></p>
-        : <><p className="muted">{register ? 'Already have an account?' : 'New to Shallom Shops?'} <Link to={register ? '/login' : '/register'}>{register ? 'Sign in' : 'Create an account'}</Link></p>{!register && <><Link className="muted" to="/forgot-password">Forgot password?</Link><p className="muted auth-portal-link">Shop administrator? <Link to="/admin/login">Administrator sign in</Link></p></>}</>}
+        : <><p className="muted">{register ? 'Already have an account?' : 'New to Shallom Shops?'} <Link to={register ? '/login' : '/register'}>{register ? 'Sign in' : 'Create an account'}</Link></p>{!register && <Link className="muted" to="/forgot-password">Forgot password?</Link>}</>}
     </div>
   </section>;
 }

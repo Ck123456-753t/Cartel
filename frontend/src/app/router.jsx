@@ -6,7 +6,7 @@ import { AuthGuard } from './guards/AuthGuard.jsx';
 import { RoleGuard } from './guards/RoleGuard.jsx';
 import { ROLE_PORTALS, WORKER_ROLES, ADMIN_ROLES } from '../constants/roles.js';
 import { Home, Shop, Categories, CategoryProducts, CollectionPage, ProductDetails, About, Contact } from '../pages/storefront/StorefrontPages.jsx';
-import { RoleLogin, Register, ForgotPassword, ResetPassword, VerifyAccount, LegalPage } from '../pages/auth/AuthPages.jsx';
+import { Login, RoleLogin, Register, ForgotPassword, ResetPassword, VerifyAccount, LegalPage } from '../pages/auth/AuthPages.jsx';
 import { CustomerDashboard, Orders, OrderDetails, TrackOrder, Addresses, Cart, Checkout, Payments, Wishlist, Reviews, Receipts, Support, Settings } from '../pages/customer/CustomerPages.jsx';
 import { WorkerDashboard, WorkerTasks, TaskDetails, Attendance, GPSCheckIn, Shifts, LeaveRequests, Performance } from '../pages/worker/WorkerPages.jsx';
 import { RiderDashboard, Assignments, DeliveryDetails, LiveLocation, NavigationPage, ProofOfDelivery, FailedDelivery, History, RiderProfile } from '../pages/rider/RiderPages.jsx';

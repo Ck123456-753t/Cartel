@@ -11,6 +11,6 @@ export function Navbar() {
     <button className="icon-button mobile-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
     <Link className="brand" to="/"><span className="brand-mark">S</span><span>SHALLOM<small>SHOPS</small></span></Link>
     <nav className={open ? 'main-nav open' : 'main-nav'}><NavLink to="/shop" onClick={() => setOpen(false)}>Shop</NavLink><NavLink to="/categories" onClick={() => setOpen(false)}>Collections</NavLink><NavLink to="/about" onClick={() => setOpen(false)}>Our story</NavLink><NavLink to="/contact" onClick={() => setOpen(false)}>Contact</NavLink></nav>
-    <div className="header-actions"><Link className="icon-button" to="/search" aria-label="Search"><Search/></Link><Link className="icon-button account-link" to={accountPath} aria-label="Account"><UserRound/></Link><Link className="cart-button" to="/customer/cart"><ShoppingBag size={15}/> Bag <span>{count}</span></Link></div>
+    <div className="header-actions"><Link className="icon-button" to="/search" aria-label="Search"><Search/></Link>{!user && <Link className="register-link" to="/register">Register</Link>}<Link className="icon-button account-link" to={accountPath} aria-label="Account"><UserRound/></Link><Link className="cart-button" to="/customer/cart"><ShoppingBag size={15}/> Bag <span>{count}</span></Link></div>
   </header></>;
 }
